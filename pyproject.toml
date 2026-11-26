@@ -5,11 +5,9 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "openvals"
 version = "0.6.0"
-license = "LicenseRef-DPCL-CE
-license-files = ["LICENSE"]
-
-description = "Open source AI evaluation, validation, benchmarking, recommendation engine and trust layer for LLMs"
-
+license = "LicenseRef-DPCL-CE"
+license-files = ["LICENSE.md"]
+description = "Open source AI evaluation, validation, benchmarking, recommendation engine and trust layer for AI"
 readme = "README.md"
 
 requires-python = ">=3.10"
@@ -38,7 +36,6 @@ keywords = [
 classifiers = [
     "Development Status :: 3 - Alpha",
     "Intended Audience :: AI Engineers, AIOps, Developers",
-    "License :: Dr.Pinnacle Community Edition License (DPCL-CE)",
     "Operating System :: OS Independent",
     "Programming Language :: Python :: 3",
     "Topic :: Scientific/Engineering :: Artificial Intelligence",
@@ -53,6 +50,8 @@ dependencies = [
     "rich",
     "pyyaml",
     "sentence-transformers",
+    "requests",
+    "python-dotenv>=1.0",
     "matplotlib"
 ]
 

@@ -1,17 +1,14 @@
 import profile
-
+import math
 import typer
 from pathlib import Path
-
 from openvals import __version__
-
 from openvals.datasets.loader import (
     load_builtin_dataset
 )
 from openvals.utils.system import get_system_profile
 from openvals.models.discovery import discover_providers
 from openvals.advisor.model_catalog import list_models
-
 from openvals.datasets.metadata import (
     load_dataset_metadata
 )
@@ -20,7 +17,6 @@ from openvals.datasets.validators.dataset_validator import (
     validate_dataset_object,
     print_validation_report
 )
-
 from openvals.advisor.trust_readiness import compute_trust_readiness
 from openvals.advisor.trust_workflow import (
     run_trust_workflow
@@ -31,7 +27,7 @@ from openvals.advisor.model_catalog import (
 from openvals.models.provider_config import (
     get_provider_env_vars
 )
-
+from openvals.models.model_factory import load_model
 from openvals.datasets.registry import (
     DATASETS
 )
@@ -419,49 +415,86 @@ def benchmark(
     )
 
     # =====================================================
-    # LOAD MODELS
+    # LOAD PROVIDER-AWARE MODELS
     # =====================================================
 
+
+    # =====================================================
+    # LOAD PROVIDER-AWARE MODELS
+    # =====================================================
     model_names = [
-
-        m.strip()
-
-        for m in models.split(",")
-
+        name.strip()
+        for name in models.split(",")
+        if name.strip()
     ]
 
+    if not model_names:
+        typer.echo(
+            "❌ No model identifiers provided.",
+            err=True,
+        )
+        raise typer.Exit(code=1)
+
     loaded_models = {}
+    load_errors = []
 
-    for model_name in model_names:
-
+    for model_identifier in model_names:
         try:
-
-            loaded_models[
-                model_name
-            ] = OllamaModel(model_name)
-
-        except Exception as e:
-
-            typer.echo(
-
-                f"❌ Failed to load model "
-                f"{model_name}: {str(e)}"
-
+            model_instance = load_model(
+                model_identifier
             )
 
-    if not loaded_models:
+            canonical_name = (
+                f"{model_instance.provider()}:"
+                f"{model_instance.model_name()}"
+            )
 
+            if canonical_name in loaded_models:
+                typer.echo(
+                    f"⚠️ Duplicate model skipped: "
+                    f"{canonical_name}"
+                )
+                continue
+
+            loaded_models[canonical_name] = model_instance
+
+            typer.echo(
+                f"✅ Loaded: {canonical_name}"
+            )
+
+        except Exception as exc:
+            load_errors.append(
+                (model_identifier, str(exc))
+            )
+
+            typer.echo(
+                f"❌ Failed to load "
+                f"{model_identifier}: {exc}",
+                err=True,
+            )
+
+    if load_errors:
         typer.echo(
-            "\n❌ No models loaded successfully."
+            "\n❌ Model initialization failed. "
+            "Benchmark cancelled to avoid "
+            "incomplete comparisons.",
+            err=True,
         )
+        raise typer.Exit(code=1)
 
-        raise typer.Exit()
+    if not loaded_models:
+        typer.echo(
+            "\n❌ No models loaded successfully.",
+            err=True,
+        )
+        raise typer.Exit(code=1)
 
     typer.echo(
-
-        f"Models Loaded: "
-        f"{', '.join(loaded_models.keys())}\n"
+        "\nModels Loaded: "
+        + ", ".join(loaded_models.keys())
+        + "\n"
     )
+
     if parallel:
         typer.echo(
             f"⚡ Running benchmarks in parallel "
@@ -483,6 +516,68 @@ def benchmark(
         max_workers=max_workers
     )
     results = runner.run()
+
+    # =====================================================
+    # EVALUATION VALIDITY GATE
+    # Never rank, recommend, or publish trust reports for
+    # incomplete or invalid evaluations.
+    # =====================================================
+    if not isinstance(results, dict) or not results:
+        typer.echo(
+            "\n❌ Benchmark produced no model results. "
+            "Trust scoring and reporting cancelled.",
+            err=True,
+        )
+        raise typer.Exit(code=1)
+
+    valid_results = {}
+    invalid_results = {}
+
+    for model_name, result in results.items():
+        if not isinstance(result, dict):
+            invalid_results[model_name] = {"status": "invalid", "errors": ["Non-dictionary result"]}
+            continue
+
+        if (
+            result.get("valid") is True
+            and result.get("status") == "completed"
+            and isinstance(result.get("drs_score"), (int, float))
+            and not isinstance(result.get("drs_score"), bool)
+            and math.isfinite(result["drs_score"])
+        ):
+            valid_results[model_name] = result
+        else:
+            invalid_results[model_name] = result
+
+    if invalid_results:
+        typer.echo("\n❌ Incomplete or invalid model evaluations:", err=True)
+        for model_name, result in invalid_results.items():
+            typer.echo(
+                f"  • {model_name}: {result.get('status', 'unknown')} "
+                f"({result.get('successful_samples', '?')} successful, "
+                f"{result.get('failed_samples', '?')} failed)",
+                err=True,
+            )
+            for error in (result.get("errors") or [])[:3]:
+                typer.echo(f"    - {error.get('error', error) if isinstance(error, dict) else error}", err=True)
+        typer.echo(
+            "\n❌ Benchmark cancelled: results are not comparable. "
+            "No ranking, recommendation, or trust report was generated.",
+            err=True,
+        )
+        raise typer.Exit(code=1)
+
+    if not valid_results:
+        typer.echo(
+            "\n❌ No valid benchmark results. "
+            "Trust scoring and reporting cancelled.",
+            err=True,
+        )
+        raise typer.Exit(code=1)
+
+    # From this point onward only completed evaluations are visible
+    # to ranking, recommendations, and reporting.
+    results = valid_results
     # =====================================================
     # DRS RANKING
     # =====================================================
