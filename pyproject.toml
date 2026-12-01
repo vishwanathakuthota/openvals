@@ -6,10 +6,8 @@ build-backend = "setuptools.build_meta"
 name = "openvals"
 version = "0.6.0"
 license = "LicenseRef-DPCL-CE"
-license-files = ["LICENSE"]
-
-description = "Open source AI evaluation, validation, benchmarking, recommendation engine and trust layer for LLMs"
-
+license-files = ["LICENSE.md"]
+description = "Open source AI evaluation, validation, benchmarking, recommendation engine and trust layer for AI"
 readme = "README.md"
 
 requires-python = ">=3.11"
@@ -37,7 +35,7 @@ keywords = [
 
 classifiers = [
     "Development Status :: 3 - Alpha",
-    "Intended Audience :: AI Engineers, AIOps, Developers",    
+    "Intended Audience :: AI Engineers, AIOps, Developers",
     "Operating System :: OS Independent",
     "Programming Language :: Python :: 3",
     "Topic :: Scientific/Engineering :: Artificial Intelligence",
@@ -55,6 +53,7 @@ dependencies = [
     "matplotlib",
     "requests",
     "psutil",
+    "python-dotenv>=1.0",
 ]
 
 [project.optional-dependencies]

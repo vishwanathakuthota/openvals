@@ -1,6 +1,6 @@
 ﻿# Dr.Pinnacle Community Edition License (DPCL-CE) v1.0
 
-Copyright (c) [YEAR] Dr.Pinnacle
+Copyright (c) 2026 Dr.Pinnacle
 
 ## 1. Grant of Rights
 

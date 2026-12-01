@@ -42,7 +42,6 @@ Production environments require something different:
 - Is the model ready for enterprise deployment?
 
 OpenVals was built to answer these questions.
-## Why OpenVals?
 
 | Capability | Traditional Benchmarking | OpenVals |
 |------------|------------|------------|
