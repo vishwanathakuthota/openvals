@@ -52,3 +52,7 @@ output/
 .env
 .env.*
 !.env.example
+
+# Node package artifacts
+node_modules/
+*.tgz
