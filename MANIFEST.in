@@ -1,6 +1,0 @@
-include README.md
-include LICENSE.md
-
-recursive-include openvals/datasets *.json
-recursive-include openvals/reporting/templates *.html
-recursive-include docs/screenshots *.png
