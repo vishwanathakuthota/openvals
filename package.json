@@ -1,0 +1,14 @@
+{
+    "name": "openvals",
+    "version": "0.6.0",
+    "description": "OpenVals NPX Installer",
+    "type": "commonjs",
+    "bin": {
+        "install": "./bin/install.js"
+    },
+    "files": [
+        "bin/"
+    ]
+}
+
+
