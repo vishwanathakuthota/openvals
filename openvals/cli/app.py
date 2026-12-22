@@ -39,6 +39,7 @@ from openvals.advisor.recommendation_engine import (
     recommend_models
 )
 from openvals.diagnostics.doctor import run_doctor
+from openvals.diagnostics.inventory import scan_command
 
 from openvals.models.ollama_model import (
     OllamaModel
@@ -78,6 +79,11 @@ app = typer.Typer(
     "Secure, Govern, scale and TRUST"
 
 )
+# =========================================================
+# AI INVENTORY SCANNER
+# =========================================================
+app.command("scan")(scan_command)
+
 # =========================================================
 # VERSION
 # =========================================================

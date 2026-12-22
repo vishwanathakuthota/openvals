@@ -44,6 +44,7 @@ classifiers = [
 
 dependencies = [
     "numpy",
+    "psutil",
     "pandas",
     "scikit-learn",
     "typer",
