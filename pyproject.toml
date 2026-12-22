@@ -35,11 +35,12 @@ keywords = [
 
 classifiers = [
     "Development Status :: 3 - Alpha",
-    "Intended Audience :: AI Engineers, AIOps, Developers",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
     "Operating System :: OS Independent",
     "Programming Language :: Python :: 3",
     "Topic :: Scientific/Engineering :: Artificial Intelligence",
-    "Topic :: Software Development :: AI Qaulity Engineering"
+    "Topic :: Software Development :: Testing"
 ]
 
 dependencies = [
