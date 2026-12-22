@@ -1,5 +1,5 @@
 [build-system]
-requires = ["setuptools>=69.0", "wheel"]
+requires = ["setuptools>=77.0.3", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
@@ -10,7 +10,7 @@ license-files = ["LICENSE.md"]
 description = "Open source AI evaluation, validation, benchmarking, recommendation engine and trust layer for AI"
 readme = "README.md"
 
-requires-python = ">=3.10"
+requires-python = ">=3.11"
 
 authors = [
     { name = "Vishwanath Akuthota" }
@@ -50,9 +50,10 @@ dependencies = [
     "rich",
     "pyyaml",
     "sentence-transformers",
+    "matplotlib",
     "requests",
+    "psutil",
     "python-dotenv>=1.0",
-    "matplotlib"
 ]
 
 [project.optional-dependencies]
