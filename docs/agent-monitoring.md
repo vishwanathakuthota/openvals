@@ -11,9 +11,11 @@ Use `openvals scan` to see what is available on your machine. Use `openvals agen
 Use Python 3.10 or later. These commands use macOS or Linux. Start from the source checkout to get both example scripts. If you already have the 0.6.1 source, start at the virtual environment step in the repository root.
 
 ### OpenVals monitors the execution independently through its runtime instrumentation.
+
 ![OpenVals agent runtime monitoring](./docs/images/AI-agent-runtime.png)
 
 ### OpenVals agent cli
+
 ![OpenVals agents CLI](./docs/images/agents-cli.png)
 
 ```bash
