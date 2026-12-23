@@ -52,3 +52,6 @@ output/
 .env
 .env.*
 !.env.example
+
+# Local agent session snapshots
+.openvals/agents/

@@ -151,6 +151,10 @@ def scan(project=Path(".")):
                     add("weight_file", name, "present", pattern)
     if (root / "chroma.sqlite3").is_file():
         add("vector_store", "Chroma", "file present", "chroma.sqlite3")
+    from openvals.diagnostics.agents import workers
+    sessions, invalid = workers(root)
+    rows.extend(sessions)
+    checks["agent sessions"] = f"{invalid} invalid" if invalid else "ok"
     return dict(schema_version=1, captured_unix=now, hardware=hardware,
                 observations=rows, checks=checks)
 
