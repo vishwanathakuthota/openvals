@@ -292,6 +292,10 @@ READY FOR PRODUCTION
 ```
 ## Screenshots
 
+### CLI 
+
+<img src="./docs/images/cli.png">
+
 ### Trust Dashboard
 
 <img src="./docs/images/dashboard.png">
