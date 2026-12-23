@@ -12,11 +12,11 @@ Use Python 3.10 or later. These commands use macOS or Linux. Start from the sour
 
 ### OpenVals monitors the execution independently through its runtime instrumentation.
 
-![OpenVals agent runtime monitoring](./docs/images/AI-agent-runtime.png)
+<img src="./images/AI-agent-runtime.png">
 
 ### OpenVals agent cli
 
-![OpenVals agents CLI](./docs/images/agents-cli.png)
+<img src="./images/agents-cli.png">
 
 ```bash
 git clone --branch v0.6.1 --depth 1 https://github.com/vishwanathakuthota/openvals.git
