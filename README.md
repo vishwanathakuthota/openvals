@@ -199,6 +199,19 @@ llama3     91.4        89.2
 mistral    87.8        82.4
 QWEN       70.7        69.7
 ```
+### AI Discovery and Agent Monitoring
+
+Discover local AI models, inspect available infrastructure,
+monitor AI agent activity, and execute a real five-model
+workflow using Ollama.
+
+- Discover installed and loaded AI models.
+- Monitor agent lifecycle and resource consumption.
+- Track active, completed and failed tasks.
+- Integrate monitoring into existing Python applications.
+- Run a local multi-agent demonstration.
+
+[Read the AI Discovery and Agent Monitoring User Guide](docs/agent-monitoring.md)
 
 ### validate-dataset examples
 
