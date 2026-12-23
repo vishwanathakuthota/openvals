@@ -300,10 +300,6 @@ READY FOR PRODUCTION
 
 <img src="./docs/images/dashboard.png">
 
-### Sample Evaluation Report
-
-<img src="./docs/images/sample-report.html">
-
 ### Dataset Validation
 
 <img src="./docs/images/dataset-validation.png">
