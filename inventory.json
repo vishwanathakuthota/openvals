@@ -1,0 +1,176 @@
+{
+  "schema_version": 1,
+  "captured_unix": 1798117185.7160509,
+  "hardware": {
+    "cpu_count": 11,
+    "memory_gb": 18.0,
+    "recommended_max_workers": 1,
+    "mode": "standard",
+    "model_count": 1,
+    "operating_system": "Darwin",
+    "os_release": "27.3.0",
+    "machine": "arm64",
+    "processor": "arm",
+    "memory_available_gb": 3.45,
+    "memory_percent_used": 80.8,
+    "disk": {
+      "total_gb": 460.43,
+      "used_gb": 379.18,
+      "free_gb": 81.26,
+      "percent_used": 82.35
+    },
+    "gpu": {
+      "available": true,
+      "backend": "metal",
+      "vendor": "apple",
+      "devices": [
+        {
+          "name": "Apple M3 Pro",
+          "memory_gb": null
+        }
+      ]
+    }
+  },
+  "observations": [
+    {
+      "kind": "package",
+      "name": "langchain",
+      "state": "installed",
+      "source": "Python 0.3.19"
+    },
+    {
+      "kind": "package",
+      "name": "chromadb",
+      "state": "installed",
+      "source": "Python 0.6.3"
+    },
+    {
+      "kind": "package",
+      "name": "transformers",
+      "state": "installed",
+      "source": "Python 5.12.1"
+    },
+    {
+      "kind": "agent_client",
+      "name": "codex",
+      "state": "running",
+      "source": "process name"
+    },
+    {
+      "kind": "agent",
+      "name": "validation",
+      "state": "stopped",
+      "source": "AgentMonitor",
+      "interface": "manual",
+      "instance": "022c432f357c43fc9c38cc4267ccc5cd",
+      "age_seconds": 99520.97,
+      "cpu_seconds": 5.683038848000001,
+      "pid": 23208,
+      "active": 0,
+      "completed": 1,
+      "failed": 0,
+      "rss_bytes": 17825792
+    },
+    {
+      "kind": "agent",
+      "name": "summary",
+      "state": "stopped",
+      "source": "AgentMonitor",
+      "interface": "manual",
+      "instance": "17a956298beb40989f7c4431156bfc6a",
+      "age_seconds": 99520.98,
+      "cpu_seconds": 5.678030336000001,
+      "pid": 23208,
+      "active": 0,
+      "completed": 1,
+      "failed": 0,
+      "rss_bytes": 17383424
+    },
+    {
+      "kind": "agent",
+      "name": "demo",
+      "state": "stopped",
+      "source": "AgentMonitor",
+      "interface": "runnable",
+      "instance": "37f389d1740d4358ab2e6d01897b553f",
+      "age_seconds": 100210.74,
+      "cpu_seconds": 5.42459008,
+      "pid": 19678,
+      "active": 0,
+      "completed": 1,
+      "failed": 0,
+      "rss_bytes": 500711424
+    },
+    {
+      "kind": "agent",
+      "name": "reasoning",
+      "state": "stopped",
+      "source": "AgentMonitor",
+      "interface": "manual",
+      "instance": "81966413de2c4d0282ea52387804fcf7",
+      "age_seconds": 99520.97,
+      "cpu_seconds": 5.681618048000001,
+      "pid": 23208,
+      "active": 0,
+      "completed": 1,
+      "failed": 0,
+      "rss_bytes": 17530880
+    },
+    {
+      "kind": "agent",
+      "name": "classification",
+      "state": "stopped",
+      "source": "AgentMonitor",
+      "interface": "manual",
+      "instance": "856a2b67655c42bba6727cb4238b8f5a",
+      "age_seconds": 99520.98,
+      "cpu_seconds": 5.6801088,
+      "pid": 23208,
+      "active": 0,
+      "completed": 1,
+      "failed": 0,
+      "rss_bytes": 17481728
+    },
+    {
+      "kind": "agent",
+      "name": "demo",
+      "state": "stopped",
+      "source": "AgentMonitor",
+      "interface": "runnable",
+      "instance": "b0642fc9e3b0449490e115f3e1187502",
+      "age_seconds": 99960.52,
+      "cpu_seconds": 5.369957952,
+      "pid": 21055,
+      "active": 0,
+      "completed": 1,
+      "failed": 0,
+      "rss_bytes": 201048064
+    },
+    {
+      "kind": "agent",
+      "name": "research",
+      "state": "stopped",
+      "source": "AgentMonitor",
+      "interface": "manual",
+      "instance": "c5801f97327243ac8711109fa9c3305e",
+      "age_seconds": 99520.97,
+      "cpu_seconds": 5.684510976,
+      "pid": 23208,
+      "active": 0,
+      "completed": 1,
+      "failed": 0,
+      "rss_bytes": 17940480
+    }
+  ],
+  "checks": {
+    "hardware": "ok",
+    "process names": "ok",
+    "Ollama tags": "unavailable or invalid",
+    "Ollama ps": "unavailable or invalid",
+    ".mcp.json": "missing",
+    ".cursor/mcp.json": "missing",
+    ".vscode/mcp.json": "missing",
+    "openvals.inventory.json": "missing",
+    "agent sessions": "ok"
+  }
+}
