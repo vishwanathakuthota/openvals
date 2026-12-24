@@ -15,6 +15,7 @@ Unlike traditional AI benchmarks that focus only on accuracy, OpenVals evaluates
 [![License](https://img.shields.io/badge/license-DPCL--CE-blue)](LICENSE)
 [![Downloads](https://img.shields.io/pypi/dm/openvals)](https://pypi.org/project/openvals/)
 [![GitHub Stars](https://img.shields.io/github/stars/vishwanathakuthota/openvals)](https://github.com/vishwanathakuthota/openvals)
+[![Getting started](./docs/getting-started.md)]
 
 > Trust Infrastructure for AI
 
