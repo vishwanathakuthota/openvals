@@ -55,4 +55,4 @@ output/
 
 # Local agent session snapshots
 .openvals/agents/
-.openvals/demos/
+.openvals/demos
