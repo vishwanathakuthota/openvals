@@ -86,6 +86,22 @@ openvals scan --project . --output inventory.json
 
 The second command also saves JSON. Choose a new filename each time. The CLI refuses to overwrite an existing report. To inspect another project, pass its directory to both `openvals scan --project PATH` and `openvals agents --project PATH`.
 
+## Review the generated results
+
+```bash
+.openvals(your-project-name)/
+├── agents/
+│   └── Agent session snapshots
+└── demos/
+    └── trial-xxxxxxxx.jsonl
+```
+
+## Review the results using
+
+```bash
+cat .openvals/demos/*.jsonl
+```
+
 | Observation | How to interpret it |
 |---|---|
 | Hardware | Host CPU, memory and acceleration diagnostics. Free disk refers to the current working directory. |
