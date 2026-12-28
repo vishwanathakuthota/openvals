@@ -56,3 +56,5 @@ output/
 # Local agent session snapshots
 .openvals/agents/
 .openvals/demos/
+mcp-inventory.json
+inventory.json

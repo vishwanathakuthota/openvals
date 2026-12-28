@@ -39,6 +39,7 @@ Look for **Status : Healthy** and **Samples: 10**. OpenVals checks for problems 
 | --- | --- | --- |
 | Check my environment | `openvals doctor` | Missing dependencies, providers and setup issues |
 | Inventory a local project | `openvals scan --project .` | Hardware, Ollama models, model files, MCP server settings and declared RAG pipelines |
+| [Inspect MCP servers](docs/mcp-discovery.md) | `openvals mcp --project .` | Discover declarations and opt in to stdio or Streamable HTTP health and tool checks |
 | Monitor AI agents | `openvals agents --watch 1` | Activity reported by instrumented agents, refreshed every second |
 | Find benchmark datasets | `openvals datasets` | Test sets for finance, healthcare, legal reasoning and software development |
 | Check model providers | `openvals providers` | Provider status for Ollama, OpenAI, Anthropic and Gemini |

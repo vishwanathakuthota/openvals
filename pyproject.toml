@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "openvals"
-version = "0.6.1"
+version = "0.6.2"
 license = "LicenseRef-DPCL-CE"
 license-files = ["LICENSE.md"]
 description = "Open source AI evaluation, validation, benchmarking, recommendation engine and trust layer for AI"
@@ -53,6 +53,7 @@ dependencies = [
     "pyyaml",
     "sentence-transformers",
     "requests",
+    "httpx>=0.27,<1",
     "python-dotenv>=1.0",
     "matplotlib"
 ]
