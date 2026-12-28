@@ -12,7 +12,7 @@ OpenVals is a Python toolkit for developers, FDE, ML engineers and researchers w
 
 Use one command-line tool to **discover AI assets, watch agents work and benchmark models on the same questions**. If a provider fails halfway through a benchmark, OpenVals excludes that model from scoring. An incomplete run can’t win the comparison.
 
-[Getting started](https://github.com/vishwanathakuthota/openvals/blob/main/docs/getting-started.md) · [Agent monitoring](https://github.com/vishwanathakuthota/openvals/blob/main/docs/agent-monitoring.md) · [AI Disovery](https://github.com/vishwanathakuthota/openvals/blob/main/docs/ai-discovery.md) · [Contribute](#contribute-to-openvals)
+[Getting started](https://github.com/vishwanathakuthota/openvals/blob/main/docs/getting-started.md) · [Agent monitoring](https://github.com/vishwanathakuthota/openvals/blob/main/docs/agent-monitoring.md) · [AI Disovery](https://github.com/vishwanathakuthota/openvals/blob/main/docs/ai-discovery.md) · [Model Evals](https://github.com/vishwanathakuthota/openvals/blob/main/docs/model-evaluation.md) · [Contribute](#contribute-to-openvals)
 
 [![PyPI Version](https://img.shields.io/pypi/v/openvals)](https://pypi.org/project/openvals/)
 [![Python](https://img.shields.io/pypi/pyversions/openvals)](https://pypi.org/project/openvals/)
