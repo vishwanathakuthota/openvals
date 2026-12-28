@@ -33,6 +33,9 @@ For a single report replace --watch 30 with -o health.json. To check your own se
 ## How the architecture works
 <img src="./images/MCP-discovery.png">
 
+## MCP Usage
+<img src="./images/mcp-cli.png>
+
 | Field | Interpretation |
 |---|---|
 | health | responsive means initialization and ping succeeded. unverified means the probe could not establish responsiveness. |
