@@ -1,4 +1,4 @@
-# OpenVals — LLM evaluation, AI asset discovery and agent monitoring
+# OpenVals — LLM evaluation, Continuous Assurance, AI asset discovery and LLM monitoring
 
 > AI Trust Intelligence Platform for LLMs, SLMs, Private AI, and Enterprise AI Systems
 
