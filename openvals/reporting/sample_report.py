@@ -428,9 +428,12 @@ def get_sample_report_styles():
 
 def generate_sample_report(
     results,
-    output_file="outputs/sample_report.html"
+    output_file=None
 ):
 
+    if output_file is None:
+        from openvals.utils.paths import runtime_root
+        output_file = str(runtime_root() / "reports" / "sample_report.html")
     output_dir = os.path.dirname(
         os.path.abspath(output_file)
     )

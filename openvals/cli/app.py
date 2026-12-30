@@ -43,6 +43,7 @@ from openvals.diagnostics.inventory import scan_command
 from openvals.diagnostics.agents import agents_command
 from openvals.diagnostics.mcp_monitor import mcp_command
 from openvals.diagnostics.rag import rag_command
+from openvals.diagnostics.reliability import audit_command
 from openvals.diagnostics.rag_eval import evaluate_command
 
 from openvals.models.ollama_model import (
@@ -91,6 +92,7 @@ app.command("agents")(agents_command)
 app.command("mcp")(mcp_command)
 app.command("rag")(rag_command)
 app.command("rag-eval")(evaluate_command)
+app.command("judge-audit")(audit_command)
 
 # =========================================================
 # VERSION
@@ -362,7 +364,7 @@ def benchmark(
     ),
 
     output: str = typer.Option(
-        "outputs/report.html",
+        None,
         help="Output HTML report file"
     )
 
@@ -380,8 +382,7 @@ def benchmark(
     # =====================================================
     # CREATE OUTPUT STRUCTURE
     # =====================================================
-    create_output_structure()
-    output_path = Path(output)
+    output_path = Path(output) if output else create_output_structure() / "reports" / "report.html"
     if not output_path.parent.exists():
         output_path.parent.mkdir(
             parents=True,
@@ -854,7 +855,7 @@ def benchmark(
         )
         sample_report_path = (
             output_path.parent /
-            f"sample_report_{dataset}.html"
+            f"sample_report_{Path(dataset).name}.html"
         )
         generate_sample_report(
             results=results,
@@ -877,7 +878,7 @@ def benchmark(
         )
 
         typer.echo(
-            "📁 outputs/charts/"
+            f"📁 {output_path.parent.resolve() / 'charts'}"
         )
 
 

@@ -92,7 +92,7 @@ def build_list_html(items):
 def generate_html_report(
     results,
     recommendation,
-    output_file="report.html",
+    output_file=None,
     charts_dir="charts",
     dataset_name="OpenVals Benchmark",
     config_name="Default"
@@ -122,6 +122,9 @@ def generate_html_report(
     # DIRECTORIES
     # =====================================================
 
+    if output_file is None:
+        from openvals.utils.paths import runtime_root
+        output_file = str(runtime_root() / "reports" / "report.html")
     output_dir = os.path.dirname(
         os.path.abspath(output_file)
     )

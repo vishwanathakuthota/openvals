@@ -41,7 +41,7 @@ def run_trust_workflow(
     explain=False,
     mode="standard",
     generate_reports=True,
-    output_dir="outputs",
+    output_dir=None,
 ):
     """
     Run the complete OpenVals trust workflow.
@@ -550,9 +550,8 @@ def run_trust_workflow(
         generate_reports
         and benchmark_results
     ):
-        output_directory = Path(
-            output_dir
-        )
+        from openvals.utils.paths import runtime_root
+        output_directory = Path(output_dir) if output_dir else runtime_root() / "reports"
 
         output_directory.mkdir(
             parents=True,

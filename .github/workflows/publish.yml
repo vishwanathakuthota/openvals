@@ -6,7 +6,23 @@ on:
       - "v*.*.*"
 
 jobs:
+  live-vector-checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install Community with Chroma
+        run: python -m pip install '.[rag]'
+      - name: Check disposable Chroma and Qdrant servers
+        run: python examples/validate_vectors.py both
+
   build-and-publish:
+    needs: live-vector-checks
     runs-on: ubuntu-latest
 
     permissions:
@@ -30,6 +46,9 @@ jobs:
       - name: Build package
         run: |
           python -m build
+
+      - name: Check tracked files and both distributions
+        run: python scripts/check_release.py
 
       - name: Publish to PyPI
         uses: pypa/gh-action-pypi-publish@release/v1

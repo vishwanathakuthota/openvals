@@ -7,7 +7,8 @@ from pathlib import Path
 
 def create_output_structure(dataset_name="default"):
 
-    base = Path("outputs") / dataset_name
+    from openvals.utils.paths import runtime_root
+    base = runtime_root() / "evaluations" / Path(dataset_name).name
 
     reports = base / "reports"
     charts = base / "charts"

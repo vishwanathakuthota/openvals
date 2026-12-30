@@ -4,3 +4,5 @@ include LICENSE.md
 recursive-include openvals/datasets *.json
 recursive-include openvals/reporting/templates *.html
 recursive-include docs/screenshots *.png
+prune openvals/reporting/outputs
+global-exclude *.bak.py *.log .env .env.* openvals.inventory.json openvals.rag.json .mcp.json blind-review.json labels.template.json labels.json *-inventory.json

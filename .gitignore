@@ -62,3 +62,27 @@ inventory.json
 .openvals/rag/
 rag-runs/
 rag-inventory.json
+
+# Local runtime state and private project inventories
+.openvals/
+charts/
+evaluations-local/
+sessions/
+logs/
+openvals.inventory.json
+openvals.rag.json
+.mcp.json
+.cursor/mcp.json
+*-inventory.json
+snapshot.json
+blind-review.json
+labels.template.json
+labels.json
+report.json
+report.csv
+*.bak.py
+
+/inventory/
+/evaluations/
+vector-check.json
+probabilities.json

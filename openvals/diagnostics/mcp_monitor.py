@@ -82,7 +82,7 @@ async def exchange(proc, report):
 async def lifecycle(request, send, report):
     report["stage"] = "initialize"
     hello = await request(1, "initialize", dict(protocolVersion=VERSIONS[0],
-                          capabilities={}, clientInfo=dict(name="OpenVals", version="0.6.3")))
+                          capabilities={}, clientInfo=dict(name="OpenVals", version="0.6.4")))
     caps = hello.get("capabilities")
     if hello.get("protocolVersion") not in VERSIONS or not isinstance(caps, dict):
         raise ValueError

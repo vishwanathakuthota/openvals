@@ -68,7 +68,7 @@ def ready(models, docs, cases, k, cpu):
         ):
             raise ValueError("Use local model names with optional tags")
     tags = [m if ":" in m else m + ":latest" for m in models]
-    if len(tags) < 3 or len(set(tags[2:])) != len(tags[2:]):
+    if len(tags) < 2 or len(set(tags[2:])) != len(tags[2:]):
         raise ValueError("Use distinct judges")
     if cpu:
         if not Path(

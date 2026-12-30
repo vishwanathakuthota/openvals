@@ -100,3 +100,9 @@ OpenVals Community Edition uses the [Dr.Pinnacle Community Edition License](http
 [OpenVals](https://openvalidations.com) is a [DrPinnacle](https://www.drpinnacle.com/) initiative founded by [Vishwanath Akuthota](https://www.drpinnacle.com/vishwanath-akuthota).
 
 **Engineering AI Trust. Measuring Enterprise Value.**
+
+### Review RAG answers and audit evaluators
+
+See [hybrid evaluation and unified inventory](docs/hybrid-evaluation.md) for `openvals scan`, `rag-eval --no-judge` and `judge-audit`.
+
+[Check local vector databases](docs/vector-checks.md) with opt-in Chroma and Qdrant metadata checks.
