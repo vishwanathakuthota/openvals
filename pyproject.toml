@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "openvals"
-version = "0.6.2"
+version = "0.6.3"
 license = "LicenseRef-DPCL-CE"
 license-files = ["LICENSE.md"]
 description = "Open source AI evaluation, validation, benchmarking, recommendation engine and trust layer for AI"
@@ -59,6 +59,7 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
+rag = ["chromadb>=0.6.3,<0.7"]
 research = [
     "jupyterlab",
     "notebook",

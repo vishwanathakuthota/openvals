@@ -6,7 +6,7 @@
 | 1C.04 Agent activity | Local implementation | Observe idle, busy, stale and stopped workers plus task outcomes |
 | 1C.04 Framework adapters | Implemented, partial verification | Verify task lifecycle against a real LangGraph worker including cancellation |
 | 1C.05 MCP | Local stdio and Streamable HTTP implemented | Distinguish configured servers from responding servers and list available tools |
-| 1C.06 RAG | Planned | Link retriever, embedding model and store with evidence |
+| 1C.06 RAG | Local discovery, retrieval checks and synthetic end-to-end evaluation | Link retriever, embedding model and store with evidence |
 | 1C.07 Registry | Planned | Compare snapshots and track ownership and changes |
 | 1C.08 Infrastructure | Planned | Import authorized container and cloud inventories |
 | 1C.09 Shadow AI | Planned | Compare detected assets against an approval registry |

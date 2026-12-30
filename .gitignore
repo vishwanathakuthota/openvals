@@ -58,3 +58,7 @@ output/
 .openvals/demos/
 mcp-inventory.json
 inventory.json
+# Local RAG checks
+.openvals/rag/
+rag-runs/
+rag-inventory.json

@@ -42,6 +42,8 @@ from openvals.diagnostics.doctor import run_doctor
 from openvals.diagnostics.inventory import scan_command
 from openvals.diagnostics.agents import agents_command
 from openvals.diagnostics.mcp_monitor import mcp_command
+from openvals.diagnostics.rag import rag_command
+from openvals.diagnostics.rag_eval import evaluate_command
 
 from openvals.models.ollama_model import (
     OllamaModel
@@ -87,6 +89,8 @@ app = typer.Typer(
 app.command("scan")(scan_command)
 app.command("agents")(agents_command)
 app.command("mcp")(mcp_command)
+app.command("rag")(rag_command)
+app.command("rag-eval")(evaluate_command)
 
 # =========================================================
 # VERSION
