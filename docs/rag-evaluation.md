@@ -8,6 +8,7 @@ The source checkout includes [two passages and three reference questions](../exa
 
 ```bash
 openvals rag-eval --documents examples/rag_custom/docs --dataset examples/rag_custom/questions.json --embedding nomic-embed-text --model llama3 --judge mistral --top-k 1 --check
+
 openvals rag-eval --documents examples/rag_custom/docs --dataset examples/rag_custom/questions.json --embedding nomic-embed-text --model llama3 --judge mistral --top-k 1 --output rag-runs
 ```
 
