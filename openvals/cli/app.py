@@ -17,7 +17,9 @@ from openvals.datasets.validators.dataset_validator import (
     validate_dataset_object,
     print_validation_report
 )
+from openvals.advisor.trust_profile import build_trust_profile
 from openvals.advisor.trust_readiness import compute_trust_readiness
+from openvals.advisor.usecase_loader import load_use_case_from_file
 from openvals.advisor.trust_workflow import (
     run_trust_workflow
 )
