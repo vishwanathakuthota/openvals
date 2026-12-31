@@ -1,0 +1,107 @@
+name: Performance issue
+description: Report high latency, memory consumption or low throughput.
+title: '[Performance] '
+labels:
+- bug
+body:
+- type: markdown
+  attributes:
+    value: Search existing issues first. This report is public. Remove secrets, personal data and
+      private prompts or datasets. Report vulnerabilities privately via [SECURITY.md](https://github.com/vishwanathakuthota/openvals/blob/main/SECURITY.md).
+- type: dropdown
+  id: component
+  attributes:
+    label: Affected component
+    options:
+    - Trust Advisor
+    - Trust Score
+    - Dataset validation
+    - Model evaluation
+    - Benchmarking
+    - AI discovery
+    - Agent monitoring
+    - MCP
+    - RAG
+    - Other or unknown
+  validations:
+    required: true
+- type: input
+  id: version
+  attributes:
+    label: OpenVals version
+    description: Use openvals version or pip show openvals. Enter unknown if unavailable.
+  validations:
+    required: true
+- type: dropdown
+  id: platform
+  attributes:
+    label: Operating system
+    options:
+    - Linux
+    - macOS
+    - Windows
+    - Other or unknown
+  validations:
+    required: true
+- type: input
+  id: python
+  attributes:
+    label: Python version
+    description: Run python --version in the affected environment.
+  validations:
+    required: true
+- type: dropdown
+  id: install
+  attributes:
+    label: Installation method
+    options:
+    - pip
+    - Editable install
+    - Source checkout
+    - uv
+    - Conda
+    - Container
+    - Other or unknown
+  validations:
+    required: true
+- type: textarea
+  id: hardware
+  attributes:
+    label: Hardware and runtime
+    description: CPU, RAM, accelerator, local or hosted model.
+  validations:
+    required: true
+- type: textarea
+  id: workload
+  attributes:
+    label: Workload size
+    description: Include sample count, token lengths and concurrency if known.
+  validations:
+    required: true
+- type: textarea
+  id: steps
+  attributes:
+    label: Steps to reproduce
+    description: Include the exact command or minimal Python example with synthetic inputs.
+  validations:
+    required: true
+- type: textarea
+  id: measurement
+  attributes:
+    label: Measured performance
+    description: Include units, measurement method and repeat count.
+  validations:
+    required: true
+- type: textarea
+  id: baseline
+  attributes:
+    label: Expected performance or previous measurements
+  validations:
+    required: false
+- type: checkboxes
+  id: privacy
+  attributes:
+    label: Public report
+    options:
+    - label: I have removed sensitive information from this report and any attachments.
+      required: true

@@ -1,0 +1,42 @@
+name: Integration request
+description: Request support for a provider, tool or data source.
+title: '[Integration] '
+labels:
+- enhancement
+body:
+- type: markdown
+  attributes:
+    value: Search existing issues first. This report is public. Remove secrets, personal data and
+      private prompts or datasets. Report vulnerabilities privately via [SECURITY.md](https://github.com/vishwanathakuthota/openvals/blob/main/SECURITY.md).
+- type: input
+  id: product
+  attributes:
+    label: Product and version
+  validations:
+    required: true
+- type: textarea
+  id: workflow
+  attributes:
+    label: What should the integration do?
+    description: Describe the input, operation and expected output.
+  validations:
+    required: true
+- type: input
+  id: docs
+  attributes:
+    label: Public API documentation
+  validations:
+    required: false
+- type: textarea
+  id: constraints
+  attributes:
+    label: Deployment or compatibility requirements
+  validations:
+    required: false
+- type: checkboxes
+  id: privacy
+  attributes:
+    label: Public report
+    options:
+    - label: I have removed sensitive information from this report and any attachments.
+      required: true

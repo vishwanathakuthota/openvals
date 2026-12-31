@@ -1,0 +1,78 @@
+name: Installation issue
+description: Report installation, dependency or import failures.
+title: '[Install] '
+labels:
+- bug
+body:
+- type: markdown
+  attributes:
+    value: Search existing issues first. This report is public. Remove secrets, personal data and
+      private prompts or datasets. Report vulnerabilities privately via [SECURITY.md](https://github.com/vishwanathakuthota/openvals/blob/main/SECURITY.md).
+- type: input
+  id: version
+  attributes:
+    label: OpenVals version
+    description: Use openvals version or pip show openvals. Enter unknown if unavailable.
+  validations:
+    required: true
+- type: dropdown
+  id: platform
+  attributes:
+    label: Operating system
+    options:
+    - Linux
+    - macOS
+    - Windows
+    - Other or unknown
+  validations:
+    required: true
+- type: input
+  id: python
+  attributes:
+    label: Python version
+    description: Run python --version in the affected environment.
+  validations:
+    required: true
+- type: dropdown
+  id: install
+  attributes:
+    label: Installation method
+    options:
+    - pip
+    - Editable install
+    - Source checkout
+    - uv
+    - Conda
+    - Container
+    - Other or unknown
+  validations:
+    required: true
+- type: textarea
+  id: command
+  attributes:
+    label: Installation command
+    description: Include the requested version. Remove private registry URLs and credentials.
+  validations:
+    required: true
+- type: textarea
+  id: logs
+  attributes:
+    label: Error message or logs
+    description: Paste only the relevant redacted output. Write none if unavailable.
+    render: text
+  validations:
+    required: true
+- type: textarea
+  id: environment
+  attributes:
+    label: Environment details
+    description: Virtual environment, package manager version and relevant dependency constraints.
+  validations:
+    required: false
+- type: checkboxes
+  id: privacy
+  attributes:
+    label: Public report
+    options:
+    - label: I have removed sensitive information from this report and any attachments.
+      required: true

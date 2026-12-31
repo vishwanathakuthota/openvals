@@ -1,0 +1,36 @@
+name: Documentation correction
+description: Flag missing, unclear or incorrect instructions.
+title: '[Docs] '
+labels:
+- documentation
+body:
+- type: markdown
+  attributes:
+    value: Search existing issues first. This report is public. Remove secrets, personal data and
+      private prompts or datasets. Report vulnerabilities privately via [SECURITY.md](https://github.com/vishwanathakuthota/openvals/blob/main/SECURITY.md).
+- type: input
+  id: page
+  attributes:
+    label: Page URL or file path
+    description: For missing content, suggest a location.
+  validations:
+    required: true
+- type: textarea
+  id: issue
+  attributes:
+    label: What is missing or incorrect?
+  validations:
+    required: true
+- type: textarea
+  id: change
+  attributes:
+    label: Suggested wording or example
+  validations:
+    required: false
+- type: checkboxes
+  id: privacy
+  attributes:
+    label: Public report
+    options:
+    - label: I have removed sensitive information from this report and any attachments.
+      required: true

@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+- name: Questions and community support
+  url: https://github.com/vishwanathakuthota/openvals/discussions
+  about: Ask how to use OpenVals or discuss ideas.
+- name: Private security reporting
+  url: https://github.com/vishwanathakuthota/openvals/blob/main/SECURITY.md
+  about: Follow the security policy to report vulnerabilities privately.
